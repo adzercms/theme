@@ -864,7 +864,12 @@ button.tab { cursor: pointer; }
 .subnav-nested { padding-left: 1.75rem; }
 .subnav-item:hover { background: var(--tint-hover); text-decoration: none; }
 .subnav-item.active { background: var(--tint); color: var(--primary-text); font-weight: 500; }
+.subnav-search { flex: none; margin-bottom: 0.5rem; }
+.subnav-found { display: grid; gap: 2px; }
+.subnav-found:not(:empty) ~ .subnav-group { display: none; }
+.subnav-found .muted { display: block; margin: 0; font-size: 12px; }
 .subnav-page > h2 { margin-top: 0; }
+.subnav-page :target { scroll-margin-top: calc(var(--chrome-height) + 4rem); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 table { --cell-pad: 0.25rem 0.5rem; width: 100%; border-collapse: collapse; }
 thead { --cell-pad: 0.45rem 0.5rem; }
@@ -1230,6 +1235,7 @@ label.switch {
 .pay .info-value { grid-column: 1 / -1; font-size: 17px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .pay-methods { display: grid; gap: 0.6rem; }
 .pay-methods > form { display: grid; }
+.pay + .pay { margin-top: 1rem; }
 .awaiting > .pay { margin-bottom: 1rem; }
 
 td.row-actions { width: 1%; text-align: right; white-space: nowrap; }
@@ -1761,8 +1767,6 @@ form[data-steps] [data-step]:not(.current) { display: none; }
 .chart-window:hover { background: var(--tint); }
 .chart-window.is-active { border-color: var(--primary); color: var(--primary-text); }
 
-.charts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); column-gap: 1.5rem; }
-.charts > :is(.chart, .chart-slot) { grid-row: span 4; margin-bottom: 1.4rem; }
 .chart-note { font-size: 0.9rem; color: var(--text-muted); }
 
 .chart-node {
@@ -1857,10 +1861,11 @@ form[data-steps] [data-step]:not(.current) { display: none; }
 .share-label { min-width: 0; overflow-wrap: anywhere; }
 .share-value { margin-left: auto; font-weight: 600; white-space: nowrap; font-variant-numeric: tabular-nums; }
 
-:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(4n + 1) { --tone: var(--primary); }
-:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(4n + 2) { --tone: var(--warning); }
-:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(4n + 3) { --tone: var(--success); }
-:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(4n) { --tone: oklch(from var(--primary) l 0.16 calc(h + 60)); }
+:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(5n + 1) { --tone: var(--primary); }
+:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(5n + 2) { --tone: var(--warning); }
+:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(5n + 3) { --tone: var(--success); }
+:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(5n + 4) { --tone: oklch(from var(--primary) l 0.16 calc(h + 60)); }
+:is(.chart-toggle, .chart-line, .chart-value, .shares-arc, .share):nth-of-type(5n) { --tone: oklch(from var(--primary) l 0.16 calc(h + 120)); }
 :is(.shares-arc, .share).is-rest { --tone: var(--shares-rest); }
 
 .doc-sheet { padding: 1.5rem; background: #fff; border: 1px solid var(--border); border-radius: var(--radius); }
