@@ -85,6 +85,9 @@
 /* ACMS-UI-0296 */
 html { overflow-y: scroll; }
 
+/* ACMS-UI-0120 */
+html:has(> body > .panel-layout) { scroll-padding-top: var(--pinned, var(--header-height)); }
+
 body {
     --chrome-height: var(--pinned, var(--header-height));
     margin: 0;
@@ -902,7 +905,7 @@ button.tab { cursor: pointer; }
 .subnav-found:not(:empty) ~ .subnav-group { display: none; }
 .subnav-found .muted { display: block; margin: 0; font-size: 12px; }
 .subnav-page > h2 { margin-top: 0; }
-.subnav-page :target { scroll-margin-top: calc(var(--chrome-height) + 4rem); outline: 2px solid var(--focus-ring); outline-offset: 2px; }
+.subnav-page :target { scroll-margin-top: 4rem; outline: 2px solid var(--focus-ring); outline-offset: 2px; }
 
 table { --cell-side: 0.5rem; --cell-pad: 0.25rem var(--cell-side); width: 100%; border-collapse: collapse; }
 thead { --cell-pad: 0.45rem var(--cell-side); }
@@ -1744,7 +1747,7 @@ form[data-steps] [data-step]:not(.current) { display: none; }
     padding: 0;
     list-style: none;
     counter-reset: step;
-    scroll-margin-top: calc(var(--chrome-height) + 1rem);
+    scroll-margin-top: 1rem;
 }
 .steps-nav li {
     display: inline-flex;
