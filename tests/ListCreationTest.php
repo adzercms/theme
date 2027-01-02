@@ -87,4 +87,25 @@ final class ListCreationTest extends SchemaTestCase
         self::assertSame([['/fixture/list'], 0, 1], [$links($linked), $linked->filter('[data-tools], form.table-tools, .row-pick')->count(), $linked->filter('.card-head input[type="search"]')->count()],
             'the rows under the links alone are not picked');
     }
+
+    #[Group('ACMS-UI-0284')]
+    #[Group('ACMS-UI-0314')]
+    #[Group('ACMS-FLOW-0001')]
+    public function testSearchStandsInTheTitleOfItsPageOnce(): void
+    {
+        $this->client->loginUser($this->record('+7 900 000-00-03'));
+        $counted = static fn (Crawler $page): array => [$page->filter('.card-head input[type="search"]')->count(), $page->filter('#rows input[type="search"]')->count()];
+        $paged = $this->client->request('GET', '/fixture/list/paged');
+
+        self::assertSame([1, 0], $counted($paged));
+        self::assertSame([0, 1], $counted($this->client->request('GET', '/fixture/list/headed')), 'a list under its own title keeps the search');
+        self::assertSame([0, 0], $counted($this->client->request('GET', '/fixture/list/paged?none=1')), 'an empty list has nothing to search');
+
+        $told = json_decode((string) $paged->filter('#rows')->attr('hx-headers'), true, flags: \JSON_THROW_ON_ERROR);
+        self::assertSame($told, json_decode((string) $paged->filter('.card-head input[type="search"]')->attr('hx-headers'), true, flags: \JSON_THROW_ON_ERROR));
+        self::assertIsArray($told);
+        $name = (string) array_key_first($told);
+        $part = $this->client->request('GET', '/fixture/list/headed', server: ['HTTP_'.strtoupper(strtr($name, '-', '_')) => $told[$name]]);
+        self::assertSame([0, 0], $counted($part), 'the answer to a list with its search in the title brings no second one');
+    }
 }

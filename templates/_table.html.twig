@@ -5,9 +5,9 @@
 {% set tools = panel and panel.items|filter(tool => tool.act is defined) ? panel : null %}
 {% set inner = headed or tabbed|default(false) %}
 {% set buttons = inner ? (panel ? [] : table.creation)|merge(actions|default([])) : [] %}
-{# ACMS-UI-0284 #}
-{% set apart = panel and not inner %}
-<div id="{{ table.id }}" {% if headed %}class="section" {% endif %}{% if live|default(false) %}data-live {% endif %}{% if tools %}data-tools {% endif %}hx-target="#{{ table.id }}" hx-swap="outerHTML">
+{# ACMS-UI-0314 #}
+{% set apart = table.titled %}
+<div id="{{ table.id }}" {% if headed %}class="section" {% endif %}{% if live|default(false) %}data-live {% endif %}{% if tools %}data-tools {% endif %}{% if apart %}hx-headers="{{ {(constant('TITLED', table)): 'title'}|json_encode }}" {% endif %}hx-target="#{{ table.id }}" hx-swap="outerHTML">
     {% if headed or buttons %}
         <div class="section-head">
             {% if headed %}<h3>{{ heading|trans }}</h3>{% endif %}

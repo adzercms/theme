@@ -458,7 +458,9 @@ button.nav-item {
     margin-bottom: 1.25rem;
 }
 
-.card-head h1 { margin: 0; }
+/* ACMS-UI-0315 */
+.card-head h1 { flex: 1 1 0; min-width: min(14rem, 100%); margin: 0; }
+.card-head > .card-actions { justify-content: flex-end; margin-left: auto; }
 .title-value { display: inline-block; margin-left: 0.3rem; padding: 0.1rem 0.5rem; border-radius: 4px; background: var(--bg-light); color: var(--text-muted); font-size: 15px; line-height: 1.3; white-space: nowrap; vertical-align: 0.16em; }
 .title-value-warning { background: var(--warning-soft); color: var(--warning-strong); }
 .card-head h1 .button { margin-left: 0.3rem; vertical-align: middle; }
@@ -558,7 +560,8 @@ label { display: block; margin-bottom: 0.9rem; font-size: 13px; font-weight: 500
 
 .credential { display: flex; flex-direction: column; margin-bottom: 0.9rem; }
 .credential-label { font-size: 13px; font-weight: 500; }
-.credential-row { display: flex; align-items: center; gap: 0.5rem; min-height: var(--control-height); margin-top: 0.3rem; }
+.credential-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; min-height: var(--control-height); margin-top: 0.3rem; }
+.credential-row > input { flex: 1 1 14rem; width: auto; min-width: 0; margin-top: 0; }
 
 input, select, textarea, .copy-text {
     width: 100%;
@@ -1851,6 +1854,7 @@ form[data-steps] [data-step]:not(.current) { display: none; }
     .panel-content { overflow-wrap: anywhere; }
     .card { --card-pad: 12px; padding-block: 0; }
     .card-head { margin-bottom: 1rem; }
+    .card-head h1 { flex-basis: auto; min-width: 0; }
 
     .offer-grid { grid-template-columns: 1fr; }
 }

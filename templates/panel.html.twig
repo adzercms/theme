@@ -65,7 +65,8 @@
     <header class="card-head">
         <h1>{% if nav_section %}{{ nav_section.item.label|trans }}{% else %}{% block heading %}{{ block('title') }}{% endblock %}{% endif %}</h1>
         <div class="card-actions">
-            {%- if table is defined and tools|default(null) %}{% include '@Theme/_search.html.twig' with {table: table} only %}{% endif -%}
+            {%- set listed = listed is defined ? listed : table|default(null) -%}
+            {%- if listed %}{% include '@Theme/_search.html.twig' with {table: listed} only %}{% endif -%}
             {%- block actions -%}
                 {%- set created = table.creation|default([]) -%}
                 {%- if creation_menu|default(null) and created|length > 1 -%}
